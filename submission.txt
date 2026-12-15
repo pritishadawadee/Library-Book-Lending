@@ -1,0 +1,5 @@
+GitHub Repository URL: https://github.com/pritishadawadee/Library-Book-Lending
+
+GitHub Pages Deployment URL: https://pritishadawadee.github.io/Library-Book-Lending/
+
+Final Commit Hash: <paste the full 40-character hash from `git rev-parse HEAD` after your final commit before 5 Jan 2027>

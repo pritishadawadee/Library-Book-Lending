@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "isbn": "9780141439518",
+    "genre": "Fiction",
+    "publishedYear": 1813,
+    "description": "A sharp comedy of manners following Elizabeth Bennet as she navigates family pressure, first impressions and love.",
+    "status": "available",
+    "dueDate": null
+  },
+  {
+    "id": 2,
+    "title": "Nineteen Eighty-Four",
+    "author": "George Orwell",
+    "isbn": "9780451524935",
+    "genre": "Science Fiction",
+    "publishedYear": 1949,
+    "description": "A chilling story of surveillance and propaganda in a society where the truth is rewritten daily.",
+    "status": "borrowed",
+    "dueDate": "2027-01-20"
+  },
+  {
+    "id": 3,
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "isbn": "9780547928227",
+    "genre": "Fantasy",
+    "publishedYear": 1937,
+    "description": "Bilbo Baggins leaves his quiet home to help a company of dwarves reclaim their mountain kingdom.",
+    "status": "available",
+    "dueDate": null
+  },
+  {
+    "id": 4,
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "isbn": "9780132350884",
+    "genre": "Technology",
+    "publishedYear": 2008,
+    "description": "Practical advice on writing readable, maintainable software, with worked examples and refactoring ideas.",
+    "status": "available",
+    "dueDate": null
+  },
+  {
+    "id": 5,
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "isbn": "9780062316110",
+    "genre": "History",
+    "publishedYear": 2011,
+    "description": "A sweeping history of humankind, from early hunter-gatherers to the modern technological age.",
+    "status": "borrowed",
+    "dueDate": "2027-01-12"
+  },
+  {
+    "id": 6,
+    "title": "The Hound of the Baskervilles",
+    "author": "Arthur Conan Doyle",
+    "isbn": "9780486282145",
+    "genre": "Mystery",
+    "publishedYear": 1902,
+    "description": "Sherlock Holmes investigates a family curse and a spectral hound haunting the Devon moors.",
+    "status": "available",
+    "dueDate": null
+  },
+  {
+    "id": 7,
+    "title": "Educated",
+    "author": "Tara Westover",
+    "isbn": "9780399590504",
+    "genre": "Biography",
+    "publishedYear": 2018,
+    "description": "A memoir about growing up in a remote survivalist family and discovering the power of education.",
+    "status": "available",
+    "dueDate": null
+  },
+  {
+    "id": 8,
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "isbn": "9780441013593",
+    "genre": "Science Fiction",
+    "publishedYear": 1965,
+    "description": "Paul Atreides is drawn into a struggle for control of the desert planet Arrakis and its precious spice.",
+    "status": "borrowed",
+    "dueDate": "2027-01-09"
+  },
+  {
+    "id": 9,
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "isbn": "9780061120084",
+    "genre": "Fiction",
+    "publishedYear": 1960,
+    "description": "Scout Finch recalls her childhood in Alabama as her father defends a man falsely accused of a crime.",
+    "status": "available",
+    "dueDate": null
+  },
+  {
+    "id": 10,
+    "title": "Eloquent JavaScript",
+    "author": "Marijn Haverbeke",
+    "isbn": "9781593279509",
+    "genre": "Technology",
+    "publishedYear": 2018,
+    "description": "A modern introduction to programming with JavaScript, covering the language, the browser and Node.js.",
+    "status": "available",
+    "dueDate": null
+  },
+  {
+    "id": 11,
+    "title": "The Name of the Wind",
+    "author": "Patrick Rothfuss",
+    "isbn": "9780756404741",
+    "genre": "Fantasy",
+    "publishedYear": 2007,
+    "description": "Kvothe tells the story of his youth as a gifted orphan who becomes a legend of the university.",
+    "status": "available",
+    "dueDate": null
+  },
+  {
+    "id": 12,
+    "title": "Long Walk to Freedom",
+    "author": "Nelson Mandela",
+    "isbn": "9780316548182",
+    "genre": "Biography",
+    "publishedYear": 1994,
+    "description": "The autobiography of Nelson Mandela, from his rural childhood to the presidency of South Africa.",
+    "status": "available",
+    "dueDate": null
+  }
+]
