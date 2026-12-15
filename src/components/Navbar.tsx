@@ -53,7 +53,7 @@ export default function Navbar() {
               </NavLink>
             </li>
             <li className="navbar__user">
-              <span>Signed in as {email}</span>
+              <span className="navbar__email">Signed in as {email}</span>
               <Button variant="secondary" onClick={handleLogout}>
                 Log out
               </Button>
