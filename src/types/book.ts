@@ -20,6 +20,8 @@ export interface Book {
   genre: Genre;
   publishedYear: number;
   description: string;
+  /** Optional custom cover image URL; falls back to Open Library ISBN covers when omitted. */
+  coverUrl?: string;
   status: BookStatus;
   /** ISO date (YYYY-MM-DD) when a borrowed book is due back, otherwise null. */
   dueDate: string | null;

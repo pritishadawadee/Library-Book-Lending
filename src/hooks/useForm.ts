@@ -25,10 +25,15 @@ export function useForm<T extends Record<keyof T, string>>(
     onBlur: () => setTouched((previous) => ({ ...previous, [name]: true })),
   });
 
+  const setFieldValue = (name: keyof T & string, value: string) => {
+    setValues((previous) => ({ ...previous, [name]: value }));
+    setTouched((previous) => ({ ...previous, [name]: true }));
+  };
+
   const getError = (name: keyof T): string | undefined => (touched[name] ? errors[name] : undefined);
 
   const touchAll = () =>
     setTouched(Object.fromEntries(Object.keys(values).map((key) => [key, true])) as Record<keyof T, boolean>);
 
-  return { values, isValid, getFieldProps, getError, touchAll };
+  return { values, isValid, getFieldProps, setFieldValue, getError, touchAll };
 }

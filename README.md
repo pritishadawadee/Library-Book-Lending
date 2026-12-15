@@ -32,14 +32,14 @@ npm run preview    # serve the production build locally
 | 3 | JSON data read with `fetch()` | `src/services/bookService.ts` |
 | 4 | Loading, error (with retry) and empty states | `LoadingSpinner`, `ErrorMessage`, `EmptyState` |
 | 5 | CRUD: add, view, edit (pre-filled), delete (with confirmation), plus borrow/return | `src/pages/`, `src/store/bookStore.ts` |
-| 6 | Controlled forms, 6 book rules + 2 login rules, inline errors, disabled submit | `src/utils/validation.ts`, `src/hooks/useForm.ts` |
+| 6 | Controlled forms, 7 book rules + 2 login rules, inline errors, disabled submit | `src/utils/validation.ts`, `src/hooks/useForm.ts` |
 | 7 | Simulated login, token, protected routes, logout, token expiry (30 min) | `authService`, `authStore`, `ProtectedRoute` |
 | 8 | State: `useState` for local UI, Zustand for global state | see below |
 | 9 | Responsive at 375 px and 1280 px (media queries, mobile-first) | `src/index.css` |
 | 10 | Accessibility: semantic HTML, labels, ARIA, skip link, focus management, visible focus | all components |
 | 11 | 12 reusable components (including `BookCover` and `Pagination`) | `src/components/` |
-| 12 | 43 tests across 11 files | `*.test.ts(x)` |
-| 13 | Extras: Open Library-inspired lavender & floral design, header/hero search, browse by subject, pagination (6 per page), toast notifications, lazy-loaded routes, token expiry, custom hooks | |
+| 12 | 49 tests across 12 files | `*.test.ts(x)` |
+| 13 | Extras: Open Library-inspired lavender & floral design, ISBN & custom book cover images, header/hero search, browse by subject, pagination (6 per page), toast notifications, lazy-loaded routes, token expiry, custom hooks | |
 
 ### Routes
 

@@ -1,11 +1,14 @@
-import type { FormEvent } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useForm } from '../hooks/useForm';
-import { GENRES, type BookInput } from '../types/book';
+import { GENRES, isGenre, type BookInput } from '../types/book';
 import { EMPTY_BOOK_FORM, toBookInput, validateBookForm, type BookFormValues } from '../utils/validation';
+import BookCover from './BookCover';
 import Button from './Button';
 import ErrorMessage from './ErrorMessage';
 import FormField from './FormField';
+
+const MAX_COVER_FILE_BYTES = 2 * 1024 * 1024;
 
 interface BookFormProps {
   /** Pre-populates the fields when editing. Leave out when adding a new book. */
@@ -25,7 +28,11 @@ export default function BookForm({
   submitError,
   onSubmit,
 }: BookFormProps) {
-  const { values, isValid, getFieldProps, getError, touchAll } = useForm(initialValues, validateBookForm);
+  const { values, isValid, getFieldProps, setFieldValue, getError, touchAll } = useForm(
+    initialValues,
+    validateBookForm,
+  );
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -34,6 +41,37 @@ export default function BookForm({
       return;
     }
     onSubmit(toBookInput(values));
+  };
+
+  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      setUploadError('Please select an image file (JPG, PNG, or WebP).');
+      return;
+    }
+    if (file.size > MAX_COVER_FILE_BYTES) {
+      setUploadError('Please choose an image smaller than 2 MB.');
+      return;
+    }
+
+    setUploadError(null);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setFieldValue('coverUrl', reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const previewBook = {
+    title: values.title.trim() || 'Book preview',
+    isbn: values.isbn,
+    genre: isGenre(values.genre) ? values.genre : 'Fiction',
+    publishedYear: Number(values.publishedYear) || new Date().getFullYear(),
+    coverUrl: values.coverUrl.trim() || undefined,
   };
 
   return (
@@ -85,6 +123,50 @@ export default function BookForm({
       >
         {(control) => <textarea {...control} {...getFieldProps('description')} rows={4} />}
       </FormField>
+
+      <div className="cover-field">
+        <div className="cover-field__preview">
+          <BookCover book={previewBook} size="sm" />
+          <span className="field__hint">Cover preview</span>
+        </div>
+
+        <div className="cover-field__inputs">
+          <FormField
+            id="coverUrl"
+            label="Cover image URL (optional)"
+            hint="Paste an image URL, upload a file below, or leave blank to fetch by ISBN."
+            error={getError('coverUrl')}
+          >
+            {(control) => (
+              <input
+                {...control}
+                {...getFieldProps('coverUrl')}
+                type="url"
+                placeholder="https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg"
+                autoComplete="off"
+              />
+            )}
+          </FormField>
+
+          <div className="field">
+            <label htmlFor="coverFile">Upload cover image (optional)</label>
+            <input
+              id="coverFile"
+              type="file"
+              accept="image/*"
+              onChange={handleFileChange}
+            />
+            {uploadError && <p className="field__error">{uploadError}</p>}
+            {values.coverUrl && (
+              <div>
+                <Button variant="secondary" onClick={() => setFieldValue('coverUrl', '')}>
+                  Clear custom cover
+                </Button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
 
       <div className="form__actions">
         <Button type="submit" disabled={!isValid} isLoading={isSubmitting} loadingText={savingLabel}>

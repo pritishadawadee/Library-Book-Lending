@@ -10,6 +10,7 @@ export interface BookFormValues {
   genre: string;
   publishedYear: string;
   description: string;
+  coverUrl: string;
 }
 
 export const EMPTY_BOOK_FORM: BookFormValues = {
@@ -19,11 +20,13 @@ export const EMPTY_BOOK_FORM: BookFormValues = {
   genre: '',
   publishedYear: '',
   description: '',
+  coverUrl: '',
 };
 
 const AUTHOR_PATTERN = /^[\p{L}][\p{L}\s.'-]*$/u;
 const ISBN_PATTERN = /^(\d{13}|\d{9}[\dX])$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const COVER_URL_PATTERN = /^(https?:\/\/.+|data:image\/[a-zA-Z0-9.+-]+;base64,.+)$/i;
 const OLDEST_YEAR = 1000;
 
 export function validateBookForm(values: BookFormValues): FormErrors<BookFormValues> {
@@ -32,6 +35,7 @@ export function validateBookForm(values: BookFormValues): FormErrors<BookFormVal
   const author = values.author.trim();
   const isbn = values.isbn.replace(/[-\s]/g, '').toUpperCase();
   const description = values.description.trim();
+  const coverUrl = values.coverUrl.trim();
   const currentYear = new Date().getFullYear();
 
   if (!title) errors.title = 'Enter the book title.';
@@ -62,6 +66,10 @@ export function validateBookForm(values: BookFormValues): FormErrors<BookFormVal
   else if (description.length < 10) errors.description = 'Write at least 10 characters.';
   else if (description.length > 300) errors.description = 'Keep the description to 300 characters.';
 
+  if (coverUrl && !COVER_URL_PATTERN.test(coverUrl)) {
+    errors.coverUrl = 'Enter a valid image URL (http:// or https://) or upload an image file.';
+  }
+
   return errors;
 }
 
@@ -82,6 +90,7 @@ export function validateLogin(values: Credentials): FormErrors<Credentials> {
 /** Converts validated form values into a typed BookInput. */
 export function toBookInput(values: BookFormValues): BookInput {
   if (!isGenre(values.genre)) throw new Error(`Invalid genre: ${values.genre}`);
+  const coverUrl = values.coverUrl.trim();
   return {
     title: values.title.trim(),
     author: values.author.trim(),
@@ -89,6 +98,7 @@ export function toBookInput(values: BookFormValues): BookInput {
     genre: values.genre,
     publishedYear: Number(values.publishedYear),
     description: values.description.trim(),
+    ...(coverUrl ? { coverUrl } : {}),
   };
 }
 
@@ -100,5 +110,6 @@ export function bookToFormValues(book: Book): BookFormValues {
     genre: book.genre,
     publishedYear: String(book.publishedYear),
     description: book.description,
+    coverUrl: book.coverUrl ?? '',
   };
 }
