@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import BookCard from '../components/BookCard';
 import BookFilters from '../components/BookFilters';
@@ -8,6 +8,7 @@ import EmptyState from '../components/EmptyState';
 import ErrorMessage from '../components/ErrorMessage';
 import LoadingSpinner from '../components/LoadingSpinner';
 import PageHeader from '../components/PageHeader';
+import Pagination from '../components/Pagination';
 import { useBookFilters } from '../hooks/useBookFilters';
 import { useBooks } from '../hooks/useBooks';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -15,6 +16,8 @@ import { selectIsAuthenticated, useAuthStore } from '../store/authStore';
 import { useBookStore } from '../store/bookStore';
 import { useToastStore } from '../store/toastStore';
 import type { Book } from '../types/book';
+
+const PAGE_SIZE = 6;
 
 export default function BooksPage() {
   useDocumentTitle('Catalogue');
@@ -24,9 +27,18 @@ export default function BooksPage() {
   const removeBook = useBookStore((state) => state.removeBook);
   const showToast = useToastStore((state) => state.showToast);
 
-  // Local state: which book is awaiting delete confirmation is only relevant to this page.
+  // Local state: current page and delete confirmation target belong only to this page.
+  const [currentPage, setCurrentPage] = useState(1);
   const [bookToDelete, setBookToDelete] = useState<Book | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filters.query, filters.genre, filters.status, filters.sort]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredBooks.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedBooks = filteredBooks.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   const handleConfirmDelete = async () => {
     if (!bookToDelete) return;
@@ -53,7 +65,7 @@ export default function BooksPage() {
     <>
       <PageHeader
         title="Library catalogue"
-        description="Search the collection and check which books are on the shelf."
+        description="Search the collection, filter by subject or availability, and browse pages of books."
         actions={headerAction}
       />
 
@@ -70,9 +82,11 @@ export default function BooksPage() {
           />
 
           <h2 className="visually-hidden">Books</h2>
-          <p className="results-count" aria-live="polite">
-            Showing {filteredBooks.length} of {books.length} books.
-          </p>
+          <div className="results-bar">
+            <p className="results-count" aria-live="polite">
+              Showing {filteredBooks.length} of {books.length} books.
+            </p>
+          </div>
 
           {books.length === 0 && (
             <EmptyState
@@ -97,7 +111,7 @@ export default function BooksPage() {
           )}
 
           <ul className="book-grid">
-            {filteredBooks.map((book) => (
+            {paginatedBooks.map((book) => (
               <li key={book.id}>
                 <BookCard
                   book={book}
@@ -117,6 +131,14 @@ export default function BooksPage() {
               </li>
             ))}
           </ul>
+
+          <Pagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            totalItems={filteredBooks.length}
+            pageSize={PAGE_SIZE}
+            onPageChange={setCurrentPage}
+          />
         </>
       )}
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import BookCover from '../components/BookCover';
 import Button from '../components/Button';
 import ConfirmDialog from '../components/ConfirmDialog';
 import EmptyState from '../components/EmptyState';
@@ -71,52 +72,78 @@ export default function BookDetailsPage() {
 
   return (
     <>
+      <nav className="breadcrumb" aria-label="Breadcrumb">
+        <Link to="/books">Catalogue</Link>
+        <span aria-hidden="true">/</span>
+        <Link to={`/books?genre=${encodeURIComponent(book.genre)}`}>{book.genre}</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{book.title}</span>
+      </nav>
+
       <PageHeader title={book.title} description={`by ${book.author}`} />
 
       <section className="details" aria-label="Book details">
-        <p>{book.description}</p>
-        <dl className="details__list">
-          <div>
-            <dt>Genre</dt>
-            <dd>{book.genre}</dd>
-          </div>
-          <div>
-            <dt>Published</dt>
-            <dd>{book.publishedYear}</dd>
-          </div>
-          <div>
-            <dt>ISBN</dt>
-            <dd>{book.isbn}</dd>
-          </div>
-          <div>
-            <dt>Availability</dt>
-            <dd>
-              <StatusBadge status={book.status} />
-              {book.dueDate && <span className="details__due"> Due back {formatDate(book.dueDate)}</span>}
-            </dd>
-          </div>
-        </dl>
+        <aside className="details__sidebar">
+          <BookCover book={book} size="lg" />
+          <StatusBadge status={book.status} />
+          {book.dueDate && <span className="details__due">Due back {formatDate(book.dueDate)}</span>}
 
-        {isAuthenticated ? (
-          <div className="details__actions">
-            <Button onClick={handleToggleBorrow} isLoading={isWorking} loadingText="Updating…">
-              {book.status === 'available' ? 'Borrow this book' : 'Return this book'}
-            </Button>
-            <Link className="btn btn--secondary" to={`/books/${book.id}/edit`}>
-              Edit book
+          {isAuthenticated ? (
+            <div className="details__sidebar-actions">
+              <Button onClick={handleToggleBorrow} isLoading={isWorking} loadingText="Updating…">
+                {book.status === 'available' ? 'Borrow this book' : 'Return this book'}
+              </Button>
+              <Link className="btn btn--secondary" to={`/books/${book.id}/edit`}>
+                Edit book
+              </Link>
+              <Button variant="danger" onClick={() => setIsConfirmingDelete(true)}>
+                Delete book
+              </Button>
+            </div>
+          ) : (
+            <Link className="btn btn--primary" to="/login">
+              Log in to borrow
             </Link>
-            <Button variant="danger" onClick={() => setIsConfirmingDelete(true)}>
-              Delete book
-            </Button>
+          )}
+        </aside>
+
+        <div className="details__main">
+          <div className="details__description">
+            <p>{book.description}</p>
           </div>
-        ) : (
+
+          <dl className="details__list">
+            <div>
+              <dt>Genre</dt>
+              <dd>{book.genre}</dd>
+            </div>
+            <div>
+              <dt>Published</dt>
+              <dd>{book.publishedYear}</dd>
+            </div>
+            <div>
+              <dt>ISBN</dt>
+              <dd>{book.isbn}</dd>
+            </div>
+            <div>
+              <dt>Availability</dt>
+              <dd>
+                <StatusBadge status={book.status} />
+                {book.dueDate && <span className="details__due">Due back {formatDate(book.dueDate)}</span>}
+              </dd>
+            </div>
+          </dl>
+
+          {!isAuthenticated && (
+            <p>
+              <Link to="/login">Log in</Link> to borrow, return or edit this book.
+            </p>
+          )}
+
           <p>
-            <Link to="/login">Log in</Link> to borrow, return or edit this book.
+            <Link to="/books">← Back to the catalogue</Link>
           </p>
-        )}
-        <p>
-          <Link to="/books">Back to the catalogue</Link>
-        </p>
+        </div>
       </section>
 
       <ConfirmDialog
